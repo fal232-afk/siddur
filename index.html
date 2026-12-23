@@ -10,7 +10,7 @@
 @font-face{font-family:"Noto Serif Hebrew";font-weight:700;src:url(fonts/serif-700.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:"Noto Sans Hebrew";font-weight:400;src:url(fonts/sans-400.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:"Noto Sans Hebrew";font-weight:700;src:url(fonts/sans-700.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:"Stam";font-weight:400 700;src:url(fonts/stam-400.woff2) format("woff2");unicode-range:U+0020-0021,U+0028-0029,U+002C-002E,U+003A-003B,U+0307-0308,U+0590-05FF,U+200C-2010,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Stam";font-weight:400 700;src:url(fonts/siddur-stam.woff2) format("woff2");unicode-range:U+0020-0021,U+0028-0029,U+002C-002E,U+003A-003B,U+0307-0308,U+0590-05FF,U+200C-2010,U+25CC,U+E000,U+FB1D-FB4F}
 @font-face{font-family:"Hadas";font-weight:400;src:url(fonts/hadassah-400.woff2) format("woff2");unicode-range:U+0020-0021,U+0028-0029,U+002C-002E,U+003A-003B,U+0307-0308,U+0590-05FF,U+200C-2010,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:"Hadas";font-weight:700;src:url(fonts/hadassah-700.woff2) format("woff2");unicode-range:U+0020-0021,U+0028-0029,U+002C-002E,U+003A-003B,U+0307-0308,U+0590-05FF,U+200C-2010,U+25CC,U+FB1D-FB4F}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#150a0f);--ink:light-dark(#1a1014,#f4ecee);--soft:light-dark(#75636a,#a8949b);--line:light-dark(#e6dbdf,#3a2530);--cover:light-dark(#5e1030,#3d0b20);--rub:light-dark(#96204f,#ee9ab6);--now:light-dark(#d5f0f7,#0d3c49);--nowink:light-dark(#075469,#9be4f5);--card:light-dark(#faf4f6,#21121a)}
@@ -96,9 +96,15 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #box{flex:1;position:relative;overflow:hidden}
 #flow{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;font-family:"Noto Serif Hebrew",serif;font-size:var(--fs);line-height:1.62}
 #flow.sans{font-family:"Noto Sans Hebrew",sans-serif}
-#flow.stam{font-family:Stam,"Noto Serif Hebrew",serif;line-height:1.78}#flow.art{font-family:Hadas,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.08)}
+/* set like the printed siddur: even black letters, open words, second line set in, last line centered */
+#flow.stam{font-family:Stam,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.1);line-height:1.56;word-spacing:.14em;-webkit-text-stroke:.012em currentColor}
+.yh{font-size:.52em;line-height:0;position:relative;top:-.14em;margin-left:.25em;-webkit-text-stroke:.012em currentColor;font-weight:400}
+.stam .i,.stam .n,.stam .off,.stam .men,.stam .warn,.stam .done{-webkit-text-stroke:0;word-spacing:normal}
+.stam .s:not(.i):not(.n):not(.h){text-align:justify;text-align-last:center}
+.stam .s.in::before{content:"";float:right;width:1.5em;height:2.7em;shape-outside:inset(1.75em 0 0 0)}
+#flow.art{font-family:Hadas,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.08)}
 .fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 0 14px;border-bottom:1px solid var(--line)}
-.fonts button{background:var(--card);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;min-height:84px}.fonts button span{display:block;direction:rtl;font-size:27px;line-height:1.7}.fonts button[aria-pressed=true]{background:var(--cover);color:#fff}
+.fonts button{background:var(--card);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;min-height:84px}.fonts button span{display:block;white-space:nowrap;direction:rtl;font-size:27px;line-height:1.7}.fonts button[aria-pressed=true]{background:var(--cover);color:#fff}
 #text{padding:8px 18px 40vh;max-width:760px;margin:auto}
 #flow.paged{overflow:hidden;touch-action:none}
 #flow.paged #text{height:100%;max-width:none;margin:0;padding:14px var(--p) calc(env(safe-area-inset-bottom) + 6px);column-width:var(--cw);column-gap:calc(2*var(--p));column-fill:auto;orphans:2;widows:2}
@@ -121,6 +127,11 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 /* a section never starts at the foot of a page: its title reserves room for the lines after it */
 .paged .lt{break-inside:avoid;padding-bottom:var(--need,0px);margin-bottom:calc(.45em - var(--need,0px));pointer-events:none}
 .paged .s{orphans:3;widows:2}
+/* open phone: the buttons share the row of the clock (which sits at the right), and the text gets the rest */
+#read.wide #bar,#read.wide.full #bar{display:flex;touch-action:none;box-sizing:border-box;height:max(48px,env(safe-area-inset-top));margin-top:calc(-1*env(safe-area-inset-top));padding:min(14px,calc(env(safe-area-inset-top)*.2)) max(4px,min(142px,calc(env(safe-area-inset-top)*9))) 0 12px;border:0}
+#read.wide.full #bar{visibility:hidden}
+#read.wide #foot,#read.wide.full #foot{display:flex;height:2px;margin:0;order:0}#read.wide #foot bdi{display:none}#read.wide #foot i{width:100%;height:2px;border-radius:0}
+#read.wide #bar{order:-2}#read.wide #foot{order:-1}
 /* closed phone: the text owns the whole screen and the menu floats over it */
 #read.slim #bar{position:absolute;z-index:2;top:env(safe-area-inset-top);inset-inline:env(safe-area-inset-right) env(safe-area-inset-left);background:var(--bg);transition:transform .2s}
 #read.slim.full #bar{display:flex;transform:translateY(calc(-101% - env(safe-area-inset-top)));visibility:hidden;transition:transform .2s,visibility 0s .2s}
@@ -390,6 +401,17 @@ function leaves(b, v) {
 }
 const SPECIAL = /^(?!!).*(roshChodesh|cholHamoed|chanukah|purim|aseretYemeiTeshuva|fastDay|motzaeiShabbat|talUmatar|mashivHaruach|avinuMalkeinu|omer\b|ledavid|asaraBTevet|taanitEsther|tzomTammuz|tishaBav)/;
 const men = (l, i) => `<div class="men" data-l="${l}" data-i="${i}.5">${MENORAH}</div>`;
+// Ksav Ashuris only: the Shem as the user's siddur prints it, Adnus inside the last he and the two woven together after it.
+// Where it is read Elokim (chirik under the vav) it stays as it is.
+const SHEM = /(י[\u0591-\u05c7]*ה[\u0591-\u05c7]*ו(?![\u0591-\u05c7]*\u05b4)[\u0591-\u05c7]*)ה(?![\u0591-\u05bd\u05bf\u05c1-\u05c7א-ת])/;
+function shem(root) {
+  if (st.font !== 'stam') return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), N = []; while (w.nextNode()) if (SHEM.test(w.currentNode.data) && !w.currentNode.parentElement.closest('.i,.n,.lt,.off,.men,.warn,button')) N.push(w.currentNode);
+  for (let t of N) for (let m; (m = SHEM.exec(t.data));) {
+    const at = m.index + m[0].length, rest = t.splitText(at), y = document.createElement('span');
+    t.data = t.data.slice(0, at - 1) + '\ue000\u00a0'; y.className = 'yh'; y.textContent = 'יאהדונהי'; t.after(y); t = rest;
+  }
+}
 function draw(b) {
   C = clock();
   // only daily prayers are matched to today; Shabbos and Yom Tov sections always show everything
@@ -443,24 +465,36 @@ function draw(b) {
   const h = Day.heb(dayOf(base));
   const warn = holy ? `<div class="warn">${v0.shabbat ? 'שבת' : 'יום טוב'}: זהו נוסח של חול, וכל ההוספות מוצגות.</div>` : '';
   $('text').innerHTML = warn + out;
+  shem($('text'));
   book = { b, L, title: HELP[b] ? `${HELP[b]}, ${Day.gem(h.d)} ${Day.name(h)}` : gname(b), day: dayOf(base) };
 }
 
 // ---- pages, scrolling, and keeping the place when the phone folds
 const flow = $('flow'); let paged = false, page = 0, pages = 1, place = { l: 0, i: 0, r: 0 }, W = 0;
+const short = () => { if (!navigator.standalone) return 0; const a = screen.width, b = screen.height, g = (innerHeight > innerWidth ? Math.max(a, b) : Math.min(a, b)) - innerHeight; return g > 15 && g < 130 ? g : 0; };
+const stretch = g => { document.documentElement.style.height = g ? `calc(100% + ${g}px)` : ''; $('read').style.bottom = g ? -g + 'px' : ''; };
+addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); });
+// Ksav Ashuris: paragraphs of three lines or more get the second line set in
+function indent() {
+  const S = [...flow.querySelectorAll('.s')]; S.forEach(e => e.classList.remove('in')); if (st.font !== 'stam') return;
+  const lh = st.fs * 1.1 * 1.56, long = S.filter(e => !e.matches('.i,.n,.h') && [...e.getClientRects()].reduce((a, r) => a + r.height, 0) > lh * 2.6);
+  long.forEach(e => e.classList.add('in'));
+}
 function lay() {
   let w = $('box').clientWidth; if (!w) return;
   const narrow = w < 640, slim = narrow || innerHeight < 575, right = $('probe').offsetWidth >= 38, left = !right && $('probeL').offsetWidth >= 38, rail = slim && (right || left);
-  $('read').classList.toggle('slim', slim); $('read').classList.toggle('rail', rail); $('read').classList.toggle('left', rail && left);
-  w = $('box').clientWidth; const h = $('box').clientHeight;
-  const wide = w >= 640;
+  $('read').classList.toggle('slim', slim); $('read').classList.toggle('wide', !slim); $('read').classList.toggle('rail', rail); $('read').classList.toggle('left', rail && left);
+  w = $('box').clientWidth; const wide = w >= 640;
   paged = st.layout === 'pages' || (st.layout === 'auto' && wide);
+  // from the Home Screen, iOS can report the page shorter than the screen; scrolling text runs on to the real edge
+  const gap = short(); stretch(!slim && !paged ? gap : 0);
+  const h = $('box').clientHeight;
   const two = paged && wide, p = two ? 26 : narrow ? 13 : 18; W = w;
   document.documentElement.style.setProperty('--fs', st.fs + 'px');
   flow.className = (paged ? 'paged' : '') + ' ' + st.font;
   flow.style.setProperty('--ph', h + 'px'); flow.style.setProperty('--p', p + 'px'); flow.style.setProperty('--cw', (two ? w / 2 - 2 * p : w - 2 * p) + 'px');
   $('fold').hidden = !two;
-  reserve(h); count(); restore();
+  indent(); reserve(h); count(); restore();
 }
 // how much of its page each title needs: the whole section if short, else a good part of a page
 function reserve(h) {
@@ -516,10 +550,10 @@ function open(b, id, i = 0, r = 0) {
   if (isT(b)) { track = next; next = 'free'; run = { u: book.L[place.l].u, i: place.i, t: Date.now() }; if (track === 'main') { te.main = { u: run.u, i: place.i, r }; tsave(); } }
   flow.scrollTop = 0; flow.scrollLeft = 0; page = 0; lay();
   if (!id) { flow.scrollTop = lastY = 0; if (paged) turn(0, true); status(); }
-  document.fonts?.ready.then(() => { count(); restore(); }); awake();
+  document.fonts?.ready.then(() => { indent(); reserve($('box').clientHeight); count(); restore(); }); awake();
   held = 0; if (paged && $('read').classList.contains('slim')) setTimeout(() => hide(true), 2200);
 }
-const close = () => { const T = isT(book.b); $('read').hidden = true; $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
+const close = () => { const T = isT(book.b); stretch(0); $('read').hidden = true; $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
 let lock = null; const awake = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
 // scrolling on hides the menu; a clear scroll back, or a tap, brings it
 let lastY = 0, held = 0, sc;
@@ -540,7 +574,7 @@ flow.addEventListener('click', e => {
   if (e.target.closest('.done')) return;
   const t = e.target.closest('[data-x],.dot');
   if (t?.dataset.x) return reveal(t.dataset.x);
-  if (t?.classList.contains('dot')) { const s = document.createElement('span'); s.className = 'dim'; s.innerHTML = ' ' + t.dataset.d + ' '; t.replaceWith(s); return count(), status(); }
+  if (t?.classList.contains('dot')) { const s = document.createElement('span'); s.className = 'dim'; s.innerHTML = ' ' + t.dataset.d + ' '; shem(s); t.replaceWith(s); return count(), status(); }
   const f = flow.getBoundingClientRect(), x = (e.clientX - f.left) / f.width;
   if (paged && x < .22) return turn(page + 1); if (paged && x > .78) return turn(page - 1);
   if (!paged) note(); $('read').classList.toggle('full');
@@ -569,11 +603,11 @@ function settings() {
   <div class="set"><label for="cty">City</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${c[0]}</option>`).join('')}</select></div>
   <p style="color:var(--soft);font-size:14px">Auto layout: two pages when the phone is open, one column when it is closed. When closed, the menu slides away as you scroll. Tap the text to bring it back.</p>
   <p style="color:var(--soft);font-size:14px">Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.</p>
-  <p style="color:var(--soft);font-size:13px">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Shlomo Stam by Shlomo Orbach (OFL), Hadassah from Culmus and Sofer (GPL with font exception), Noto Hebrew (OFL).</p>`, 'en');
+  <p style="color:var(--soft);font-size:13px">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Noto Hebrew (OFL).</p>`, 'en');
   $('cty').onchange = e => { st.city = +e.target.value; save(); redo(); };
 }
 const look = () => { document.documentElement.style.colorScheme = st.look === 'auto' ? '' : st.look; };
-function redo() { look(); if ($('read').hidden) return home(); const p = { ...place }, id = book.L[p.l]?.id; draw(book.b); place = { ...p, l: Math.max(0, book.L.findIndex(r => r.id === id)) }; lay(); const keep = { ...place }; document.fonts?.ready.then(() => { if ($('read').hidden) return; place = keep; reserve($('box').clientHeight); count(); restore(); }); }
+function redo() { look(); if ($('read').hidden) return home(); const p = { ...place }, id = book.L[p.l]?.id; draw(book.b); place = { ...p, l: Math.max(0, book.L.findIndex(r => r.id === id)) }; lay(); const keep = { ...place }; document.fonts?.ready.then(() => { if ($('read').hidden) return; place = keep; indent(); reserve($('box').clientHeight); count(); restore(); }); }
 $('set1').onclick = $('set2').onclick = settings; $('back').onclick = close; $('where').onclick = jump;
 $('mark').onclick = () => { if (isT(book.b)) return ribbons(); const r = book.L[place.l], i = st.marks.findIndex(m => m.b === book.b && m.id === r.id); if (i >= 0) st.marks.splice(i, 1); else st.marks.push({ b: book.b, id: r.id, i: place.i, label: gname(book.b) + ' · ' + r.t }); save(); status(); };
 document.addEventListener('click', e => {
