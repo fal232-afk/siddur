@@ -12,3 +12,4 @@ Tehillim (`data/tehillim.json`): Miqra according to the Masorah, CC BY-SA 4.0, t
 The markings for which day each passage is said are adapted from [Amud](https://github.com/Nt-f/amud), GPL-3.0. This project is therefore under GPL-3.0 as well; see `LICENSE`.
 Fonts: Noto Serif Hebrew and Noto Sans Hebrew, SIL Open Font License 1.1.
 Shlomo Stam, by Shlomo Orbach, SIL Open Font License 1.1 (`fonts/OFL.txt`). Hadassah, Culmus letters improved by [Sofer](https://soferbooks.com), GPL-2.0 with the font exception (`fonts/hadassah-license/`). Both only converted to woff2; originals in the [Open Siddur font pack](https://github.com/aharonium/fonts).
+`menorah.js` draws Tehillim 67 as a menorah: an original drawing of the traditional form. Devarim 4:10 in the six remembrances is completed from the Westminster Leningrad Codex, Open Scriptures (public domain).

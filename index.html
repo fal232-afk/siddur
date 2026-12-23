@@ -132,6 +132,10 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #read.rail.left #bar,#read.rail.left.full #bar{inset-inline:auto 0;width:env(safe-area-inset-left);padding:0}
 #read.rail #where{flex:none;order:-1;font-size:0;width:46px}#read.rail #where::after{content:"☰";font-size:23px}
 #read.rail.slim #flow:not(.paged) #text{padding-top:8px}
+.men{margin:.6em 0 1em;font-family:"Noto Sans Hebrew",sans-serif;font-size:calc(var(--fs)*.55 + 2px);line-height:1.45;color:var(--soft)}.men p{margin:.5em 0 0}.paged .men svg{break-inside:avoid;max-height:calc(var(--ph) - 60px)}
+.men svg{display:block;width:100%;max-width:620px;margin:auto;--au:light-dark(#efd595,#5f4715);--ed:light-dark(#a47a22,#b8903c);--hi:light-dark(#f8ebc6,#46340f);overflow:visible}
+.men .b{fill:none;stroke:var(--au);stroke-width:62}.men .g{fill:var(--au);stroke:var(--ed);stroke-width:2.5}.men .k{fill:var(--hi);stroke:var(--ed);stroke-width:2.5}.men .f{fill:#f0a030}.men .ln{stroke:var(--ed);stroke-width:2.5}
+.men text{font-family:Stam;fill:var(--ink);text-anchor:middle;stroke:var(--hi);stroke-width:7;stroke-linejoin:round;paint-order:stroke}.men .w{direction:rtl;stroke:none}
 .dim{color:var(--soft)}.dot{color:var(--soft);padding:0 .35em}
 .warn{background:var(--now);color:var(--nowink);border-radius:10px;padding:8px 12px;font:400 14px/1.4 "Noto Sans Hebrew",sans-serif;margin:0 0 12px}
 </style>
@@ -161,6 +165,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);borde
 <div id="probe" style="position:absolute;visibility:hidden;height:0;width:env(safe-area-inset-right)"></div>
 <div id="shade" hidden></div><div id="sheet" role="dialog" aria-modal="true" hidden></div>
 <script src="day.js"></script>
+<script src="menorah.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), H = 36e5;
@@ -275,7 +280,7 @@ function goal() {
   const left = P.L.filter(u => !saidOn(u)); if (!left.length) return { ...te.main, P, left, over: true };
   return te.main.u === left[0] ? { ...te.main, P, left } : { u: left[0], i: 0, r: 0, P, left };
 }
-const pasuk = p => p.i ? 'פסוק ' + Day.gem((PART[p.u][1] || 0) + p.i + 1) : 'מתחילת הפרק';
+const pasuk = p => p.i ? 'פסוק ' + Day.gem((PART[p.u][1] || 0) + Math.floor(p.i) + 1) : 'מתחילת הפרק';
 function tile() {
   if (!TR.length) { $('tehgo').innerHTML = '<b>תהילים</b><span></span>'; return; }
   const d = today(), g = goal();
@@ -360,7 +365,7 @@ function find() {
   const q = bare($('q').value).trim(); if (q.length < 2) return toc();
   const A = [], B = [];
   for (const r of order) {
-    const b = { 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv' }[r.g] || r.g;
+    const b = { 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv', After: 'shacharit' }[r.g] || r.g;
     if (bare(r.t).includes(q)) A.push(link(esc(r.t), esc(gname(b)), go(b, r.id)));
     if (B.length < 30) { r.x ||= r.s.map(s => bare(s.map(p => p === 'J' ? '' : p[1]).join(''))); const i = r.x.findIndex(x => x.includes(q)); if (i >= 0) { const x = r.x[i], k = x.indexOf(q); B.push(link('…' + esc(x.slice(Math.max(0, k - 18), k + q.length + 30)) + '…', esc(gname(b) + ' · ' + r.t), go(b, r.id, i))); } }
   }
@@ -373,6 +378,8 @@ function leaves(b, v) {
   if (isT(b)) return CH[+b.slice(2)].map(u => TR[u]);
   if (!HELP[b]) return order.filter(r => r.g === b);
   let L = order.filter(r => r.g === 'Weekday ' + b[0].toUpperCase() + b.slice(1) || (b === 'shacharit' && r.g === 'Upon Arising'));
+  // what is said after davening, in the order of the user's own siddur
+  L.push(...['After/Psalms', ...(b === 'shacharit' ? ['Additional Prayers /Six Rememberances', 'Additional Prayers /Thirteen Principles'] : [])].map(id => D[id]).filter(Boolean));
   if (b === 'shacharit' && v.weekday) {
     const put = (after, id) => { const i = L.findIndex(r => r.id === after); if (D[id] && i >= 0) L.splice(i + 1, 0, D[id]); };
     if (v.hallel) put('Weekday Shacharit/Avinu Malkeinu', 'Rosh Chodesh/Hallel');
@@ -382,6 +389,7 @@ function leaves(b, v) {
   return L;
 }
 const SPECIAL = /^(?!!).*(roshChodesh|cholHamoed|chanukah|purim|aseretYemeiTeshuva|fastDay|motzaeiShabbat|talUmatar|mashivHaruach|avinuMalkeinu|omer\b|ledavid|asaraBTevet|taanitEsther|tzomTammuz|tishaBav)/;
+const men = (l, i) => `<div class="men" data-l="${l}" data-i="${i}.5">${MENORAH}</div>`;
 function draw(b) {
   C = clock();
   // only daily prayers are matched to today; Shabbos and Yom Tov sections always show everything
@@ -422,8 +430,9 @@ function draw(b) {
         if (p[0] === 'n' && !st.notes) return '';
         return lit || c ? `<span class="${c}${lit ? ' t' : ''}">${p[1]}</span>` : p[1];
       }).join('') + '</div>';
+      if (/למנצח בנגינו?ת מזמור שיר אלהים/.test(bare(P.map(p => p[1]).join('')))) body += men(li, i);
     });
-    flush();
+    flush(); if (r.id === 'T/66') body += men(li, r.s.length - 1);
     const title = `<div class="lt" data-l="${li}" data-i="0"><span>${esc(r.t)}</span></div>`;
     if (!body) { r.on = false; return; }
     if (r.u !== undefined) body += doneBtn(r, li);
@@ -449,7 +458,7 @@ function lay() {
   const two = paged && wide, p = two ? 26 : narrow ? 13 : 18; W = w;
   document.documentElement.style.setProperty('--fs', st.fs + 'px');
   flow.className = (paged ? 'paged' : '') + ' ' + st.font;
-  flow.style.setProperty('--p', p + 'px'); flow.style.setProperty('--cw', (two ? w / 2 - 2 * p : w - 2 * p) + 'px');
+  flow.style.setProperty('--ph', h + 'px'); flow.style.setProperty('--p', p + 'px'); flow.style.setProperty('--cw', (two ? w / 2 - 2 * p : w - 2 * p) + 'px');
   $('fold').hidden = !two;
   reserve(h); count(); restore();
 }
