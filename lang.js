@@ -351,6 +351,8 @@ Melbourne||מעלבורן|מלבורן
 סדר ספירת העומר|Sefiras Haomer|ספירה ציילן
 כל ימי הספירה|All the days of the omer|אלע טעג פון ספירה
 כל קריאת שמע|The full Kriyas Shema|די גאנצע קריאת שמע
+המולד: {0}, {1} ו-{2} חלקים|Molad: {0}, {1} and {2} chalakim|דער מולד: {0}, {1} און {2} חלקים
+ויתן לך|Vayiten Lecha|ויתן לך
 קידוש לבנה|Kiddush Levanah
 קריאת שמע לתפילין דרבינו תם|Krias Shema for Rabbeinu Tam Tefillin
 הלילה|tonight|היינט ביינאכט
