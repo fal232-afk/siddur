@@ -75,7 +75,7 @@ const _ = (k, ...a) => { const x = LX[k], l = LNG, s = x && (l === 'en' ? x[0] :
 יום {0} של חנוכה|Day {0} of Chanukah|טאג {0} פון חנוכה
 ויחל|Vayechal
 ברכת המזון|Bentching|בענטשן
-קריאת שמע שעל המיטה|Krias Shema al Hamitah|קריאת שמע ביים שלאפן גיין
+קריאת שמע שעל המיטה|Krias Shema al Hamitah|קריאת שמע שעל המיטה
 תפילת הדרך|Tefillas Haderech
 ברכה אחרונה|Bracha Acharonah
 סדר ברכות|Brachos
@@ -352,10 +352,11 @@ Melbourne||מעלבורן|מלבורן
 כל ימי הספירה|All the days of the omer|אלע טעג פון ספירה
 כל קריאת שמע|The full Kriyas Shema|די גאנצע קריאת שמע
 קידוש לבנה|Kiddush Levanah
+קריאת שמע לתפילין דרבינו תם|Krias Shema for Rabbeinu Tam Tefillin
 הלילה|tonight|היינט ביינאכט
 {0} ימים: מ{1}|After {0} days: from {1}|נאך {0} טעג: פון {1}
 סדר קידוש לבנה|Kiddush Levanah
-סדר קריאת שמע שעל המטה|Krias Shema al Hamitah|קריאת שמע ביים שלאפן גיין
+סדר קריאת שמע שעל המטה|Krias Shema al Hamitah|קריאת שמע שעל המטה
 סדר סעודה וברכותיה|The meal and its brachos|וואשן און ברכות ביים עסן
 זימון לסעודת חתן|Zimun at a chosson's meal
 רצה והחליצנו|Retzei V'hachalitzeinu
