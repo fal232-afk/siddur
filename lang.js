@@ -221,6 +221,7 @@ Kabbalah, kavanos and personal, in Shacharis||קבלה, כוונות און פע
 קודם נתינת הצדקה|Before giving tzedakah
 תפלות לטהרת המחשבה|Tefillos for pure thoughts
 מסירת מודעה נגד היצר|Mesiras Modaah
+כוונת המרכבה|Kavanas HaMerkava
 תפלה מבעל אור לשמים|Tefillah of the Ohr Lashamayim
 Halacha notes||הלכות|הערות הלכה
 Hide||באהאלטן|הסתר
